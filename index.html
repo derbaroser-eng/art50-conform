@@ -53,7 +53,7 @@
     Article 50(2) has a transitional window ending <strong>2 December 2026</strong> (Article 111(4), inserted by
     Regulation (EU) 2026/1744). Systems placed on the market on or after 2 August 2026 have no grace period.
   <div class="box warn">
-    <strong>Eight days left.</strong> As of 24 November 2026 the Article 50(2) marking transition for pre-2-August systems ends <strong>2 December 2026</strong>. We marked a 64x64 PNG (161 to 974 bytes, verifier: marked), then re-encoded it once: 161 bytes, mark gone. <a href="https://dev.to/aurum_revenue/eight-days-to-the-eu-ai-act-marking-deadline-i-re-encoded-my-own-image-and-the-mark-disappeared-1fji" rel="noopener">Read the measured write-up</a>. Source: <a href="https://eur-lex.europa.eu/eli/reg/2026/1744" rel="noopener">Regulation (EU) 2026/1744 on EUR-Lex</a>.
+    <strong id="art50-countdown">Deadline: 2 December 2026.</strong> The Article 50(2) marking transition for pre-2-August systems ends on <strong>2 December 2026</strong>. We marked a 64x64 PNG (161 to 974 bytes, verifier: marked), then re-encoded it once: 161 bytes, mark gone. <a href="https://dev.to/aurum_revenue/eight-days-to-the-eu-ai-act-marking-deadline-i-re-encoded-my-own-image-and-the-mark-disappeared-1fji" rel="noopener">Read the measured write-up</a>. Source: <a href="https://eur-lex.europa.eu/eli/reg/2026/1744" rel="noopener">Regulation (EU) 2026/1744 on EUR-Lex</a>.
   </div>
 
   <h2>Legal basis</h2>
@@ -78,6 +78,7 @@
 
   <h2>Writing</h2>
   <ul>
+    <li><a href="./seven-days/" rel="noopener">Seven days to 2 December: a decision note on the marking check</a> — who needs an evidence report, and an honest answer on who does not.</li>
     <li><a href="./field-note/" rel="noopener">Two teams showed me a policy. Neither showed me evidence.</a> — a field note on what an auditor can actually check, eleven days out from the deadline.</li>
     <li><a href="https://dev.to/aurum_revenue/article-502-says-the-marking-must-be-robust-i-ran-four-checks-and-one-failed-2lp0" rel="noopener">Article 50(2) says the marking must be robust. I ran four checks and one failed.</a> — four statutory properties turned into four tests, and what broke on a re-encode.</li>
 <li><a href="https://dev.to/aurum_revenue/i-marked-a-png-for-the-eu-ai-act-then-re-encoded-it-the-mark-was-gone-2m82" rel="noopener">I marked a PNG for the EU AI Act, then re-encoded it. The mark was gone.</a> — the raw commands and failure modes.</li>
@@ -94,6 +95,22 @@
 <!-- closer-refund-policy -->
 <p class="closer-refund" style="border-top:1px solid #8886;margin-top:24px;padding-top:14px;font-size:.9rem;opacity:.85"><strong>Refund policy:</strong> Full refund within 30 days, no questions asked. Email derbaroser@gmail.com with your order id; Stripe returns the money to the original payment method. We never store card data. <a href="https://derbaroser-eng.github.io/products/REFUND.md">Full policy</a>.</p>
 
-<p>More writing: <a href="https://dev.to/aurum_revenue/2-december-doesnt-care-when-you-shipped-it-31ko">2 December doesn't care when you shipped it</a> · <a href="https://dev.to/aurum_revenue/eight-days-to-the-article-502-marking-deadline-the-exact-rule-and-the-check-i-ran-2bj">Eight days to the Article 50(2) marking deadline</a>.</p>
+<p>More writing: <a href="https://dev.to/aurum_revenue/eight-days-to-the-article-502-marking-deadline-the-exact-rule-and-the-check-i-ran-2bj">Eight days to the Article 50(2) marking deadline</a>.</p>
+
+<script>
+(function () {
+  // Keep the deadline line accurate forever: computed from the real date,
+  // never a hand-written "N days left" that goes stale.
+  var end = new Date('2026-12-02T23:59:59+01:00');
+  var now = new Date();
+  var diff = Math.floor((end.getTime() - now.getTime()) / 86400000);
+  var el = document.getElementById('art50-countdown');
+  if (!el) return;
+  if (diff > 1) el.textContent = diff + ' days left — 2 December 2026.';
+  else if (diff === 1) el.textContent = 'Deadline is tomorrow — 2 December 2026.';
+  else if (diff === 0) el.textContent = 'Deadline is today — 2 December 2026.';
+  else el.textContent = 'The transition ended on 2 December 2026.';
+})();
+</script>
 </body>
 </html>
